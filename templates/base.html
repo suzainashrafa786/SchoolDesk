@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142b4a"><title>{% block title %}SchoolDesk | School Management{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><a class="brand" href="{{ url_for('dashboard') if current_user.get('user_id') else url_for('login') }}">School<span>Desk</span></a>
+{% if current_user.get('user_id') %}<nav><a class="{{ 'active' if request.endpoint=='dashboard' else '' }}" href="{{url_for('dashboard')}}">Dashboard</a>
+{% if current_user.get('role')=='admin' %}<a href="{{url_for('students')}}">Students</a><a href="{{url_for('teachers')}}">Teachers</a><a href="{{url_for('fees')}}">Fees</a><a href="{{url_for('reports')}}">Reports</a>{% endif %}
+{% if current_user.get('role') in ['admin','teacher'] %}<a href="{{url_for('attendance')}}">Attendance</a><a href="{{url_for('results')}}">Results</a>{% endif %}<a href="{{url_for('notices')}}">Notices</a>
+<form method="post" action="{{url_for('logout')}}" style="margin:0"><button class="secondary" type="submit">Log out</button></form></nav>{% endif %}</header>
+<main>{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main><footer>SchoolDesk · School Management System · Academic project</footer></body></html>
